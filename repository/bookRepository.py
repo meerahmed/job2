@@ -30,7 +30,7 @@ class BookRepository:
                 }
         else:
              return {
-                    "message": "Books not found",
+                    "message": "Books is not found",
                     "data": existBook,
                     "status": status.HTTP_404_NOT_FOUND
                 }
@@ -64,15 +64,22 @@ class BookRepository:
         if existsBook:
             return existsBook
         
-    def book_with_book_id_available(self, bookId):
-            existsBook = self.connection.query(Book).filter(Book.isbn == bookId and Book.status=='available').first()
+    def book_with_book_id_op(self, bookId, operation):
+            if operation == "borrow":
+                existsBook = self.connection.query(Book).filter(Book.book_id == bookId, Book.status == "available").first()
+            elif operation == "return":
+                existsBook = self.connection.query(Book).filter(Book.book_id == bookId, Book.status == "Borrowed").first()
             if existsBook:
                 return existsBook
-        
+            else:
+                 return None
     def book_delete(self, bookId):
         existBook = self.connection.query(Book).filter(Book.book_id == bookId).first()
         if existBook is None:
-            return {"message": "Book is not found","data":None, "status": 400}
+            return {"message": "Books is not found",
+                    "data": existBook,
+                    "status": status.HTTP_404_NOT_FOUND
+                    }
         self.connection.delete(existBook)
         self.connection.commit()
 

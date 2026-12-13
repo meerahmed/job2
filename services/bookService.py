@@ -29,10 +29,10 @@ class BooksService():
         return result
 
     def borrow_Book(self, bookId):
-        existBook = self.connection.book_with_book_id(bookId)
+        existBook = self.connection.book_with_book_id_op(bookId, "borrow")
         if existBook is None:
             return {
-                    "message": "Books is not Available",
+                    "message": "Books is not Available Please Wait Until is Returned",
                     "data": existBook,
                     "status": 200
                     }
@@ -41,14 +41,14 @@ class BooksService():
         return result
     
     def return_Book(self, bookId):
-        existBook = self.connection.book_with_book_id(bookId)
+        existBook = self.connection.book_with_book_id_op(bookId, "return")
         if existBook is None:
             return {
-                    "message": "Books is not Available",
+                    "message": "Books is not Borrowed yet its already Available",
                     "data": existBook,
                     "status": 200
                     }
-        existBook.status = 'Available'
+        existBook.status = 'available'
         result = self.connection.update_book_return(existBook)
         return result
 

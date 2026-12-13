@@ -3,5 +3,5 @@ mysql
 pymysql
 sqlalchemy
 uvicorn
-https://github.com/meerahmed/python-library-management.git
+
 

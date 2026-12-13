@@ -3,7 +3,7 @@ from services.bookService import BooksService
 from schema import BooksCreate, BooksResponse,BooksListResponse, BooksUpdate,BooksDeleteResponse,BooksUpdateResponse,BookBorrowResponse
 
 
-router = APIRouter(prefix = "/Library", tags=["Library Book Tracker"])
+router = APIRouter(prefix = "/Library", tags=["Library"])
 
 # List All Book
 @router.get("/book-list", response_model=BooksListResponse, status_code=status.HTTP_200_OK)
@@ -11,10 +11,16 @@ def get_all_book():
     service = BooksService()
     try:
         allBooks = service.all_books()
-        return {
-        "data": allBooks,
-        "total": len(allBooks)
-        }
+        if len(allBooks)>0:
+            return {
+                    "data": allBooks,
+                    "total": len(allBooks)
+                    }
+        else:
+            return {
+                "data": "Book List is Empty",
+                "total": len(allBooks)
+            }       
     except:
         raise ValueError("Data not found")
 
