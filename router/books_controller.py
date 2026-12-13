@@ -3,7 +3,7 @@ from services.bookService import BooksService
 from schema import BooksCreate, BooksResponse,BooksListResponse, BooksUpdate,BooksDeleteResponse,BooksUpdateResponse,BookBorrowResponse
 
 
-router = APIRouter(prefix = "/Library", tags=["Library"])
+router = APIRouter(prefix = "/Library", tags=["Library Book Tracker"])
 
 # List All Book
 @router.get("/book-list", response_model=BooksListResponse, status_code=status.HTTP_200_OK)
